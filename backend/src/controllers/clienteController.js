@@ -1,27 +1,11 @@
 const Cliente = require('../models/Cliente');
-function tratarErro(erro, res) {
-  if (erro.name === 'ValidationError') {
-    const mensagens = Object.values(erro.errors).map((e) => e.message);
-    return res.status(400).json({ erros: mensagens });
-  }
-  if (erro.code === 11000) {
-    return res.status(409).json({ erro: 'Já existe um cliente com esse CPF' });
-  }
-  if (erro.name === 'CastError') {
-    return res.status(400).json({ erro: 'ID inválido' });
-  }
-  console.error(erro);
-  return res.status(500).json({ erro: 'Erro interno do servidor' });
-}
+const tratarErro = require('../utils/tratarErro');
 
-exports.criar = async (req, res) => {
-  try {
-    const cliente = await Cliente.create(req.body);
-    res.status(201).json(cliente);
-  } catch (erro) {
-    tratarErro(erro, res);
-  }
-};
+const CAMPOS_EDITAVEIS = ['nome', 'endereco', 'rg', 'profissao', 'vinculos'];
+
+function ehODono(req) {
+  return req.usuario.id === req.params.id;
+}
 
 exports.listar = async (req, res) => {
   try {
@@ -34,6 +18,9 @@ exports.listar = async (req, res) => {
 
 exports.buscarPorId = async (req, res) => {
   try {
+    if (req.usuario.perfil === 'Cliente' && !ehODono(req)) {
+      return res.status(403).json({ erro: 'Você só pode consultar o seu próprio cadastro' });
+    }
     const cliente = await Cliente.findById(req.params.id);
     if (!cliente) return res.status(404).json({ erro: 'Cliente não encontrado' });
     res.json(cliente);
@@ -42,11 +29,19 @@ exports.buscarPorId = async (req, res) => {
   }
 };
 
-// UPDATE
 exports.atualizar = async (req, res) => {
   try {
-    const cliente = await Cliente.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,     
+    if (!ehODono(req)) {
+      return res.status(403).json({ erro: 'Você só pode editar o seu próprio cadastro' });
+    }
+
+    const alteracoes = {};
+    for (const campo of CAMPOS_EDITAVEIS) {
+      if (req.body[campo] !== undefined) alteracoes[campo] = req.body[campo];
+    }
+
+    const cliente = await Cliente.findByIdAndUpdate(req.params.id, alteracoes, {
+      new: true,
       runValidators: true,
     });
     if (!cliente) return res.status(404).json({ erro: 'Cliente não encontrado' });
@@ -58,9 +53,12 @@ exports.atualizar = async (req, res) => {
 
 exports.excluir = async (req, res) => {
   try {
+    if (!ehODono(req)) {
+      return res.status(403).json({ erro: 'Você só pode excluir a sua própria conta' });
+    }
     const cliente = await Cliente.findByIdAndDelete(req.params.id);
     if (!cliente) return res.status(404).json({ erro: 'Cliente não encontrado' });
-    res.json({ mensagem: 'Cliente excluído com sucesso' });
+    res.json({ mensagem: 'Conta excluída com sucesso' });
   } catch (erro) {
     tratarErro(erro, res);
   }
