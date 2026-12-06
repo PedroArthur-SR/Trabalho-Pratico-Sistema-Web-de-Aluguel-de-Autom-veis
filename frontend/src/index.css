@@ -1,0 +1,214 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  color: #1f3a5f;
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  margin-top: 16px;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #1f3a5f;
+  color: #fff;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: #1f3a5f;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background: #5c6b7a;
+}
+
+.btn-perigo {
+  background: #b00020;
+}
+
+.acoes {
+  display: flex;
+  gap: 6px;
+}
+
+.mensagem {
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin: 12px 0;
+}
+
+.mensagem-erro {
+  background: #fde8ea;
+  color: #b00020;
+}
+
+.mensagem-sucesso {
+  background: #e3f5e8;
+  color: #1b6b3a;
+}
+
+.form-cliente {
+  background: #fff;
+  padding: 20px;
+  margin: 16px 0;
+  border-radius: 6px;
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.form-cliente h3 {
+  margin: 0;
+  color: #1f3a5f;
+}
+
+.campo {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: #333;
+}
+
+.campo input {
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+}
+
+.campo input:focus {
+  outline: 2px solid #1f3a5f;
+  border-color: transparent;
+}
+
+.vinculos {
+  display: grid;
+  gap: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.vinculos legend {
+  padding: 0 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+.vinculo-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.form-botoes {
+  display: flex;
+  gap: 8px;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #1f3a5f;
+  color: #fff;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-links a {
+  color: #fff;
+}
+
+.campo select {
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+}
+
+.campo input:disabled {
+  background: #eee;
+  color: #666;
+}
+
+.abas {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.zona-perigo {
+  background: #fff;
+  border: 1px solid #b00020;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 24px;
+}
+
+.zona-perigo h3 {
+  margin-top: 0;
+  color: #b00020;
+}
